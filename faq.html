@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>FAQ • ZenZone Meditation</title>
+  <meta name="description" content="Answers to common questions about ZenZone classes, bookings, and events." />
+
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <!-- Page-scoped styles (won’t affect nav/footer) -->
+  <style>
+    .faqpage{
+      --faq-brand:#2F3E2E;
+      --faq-accent:#6B8F71;
+      --faq-muted:#5a6460;
+      --faq-card:#fff;
+      --faq-shadow:0 12px 30px rgba(0,0,0,.08);
+      --faq-radius:16px;
+      --faq-border-grad:linear-gradient(135deg,#6B8F71,#2F3E2E);
+    }
+    .faqpage .container{max-width:1100px;margin-inline:auto;padding-inline:16px}
+    .faqpage .section{padding:28px 0}
+    .faqpage .section-title{font-size:1.9rem;margin:.2rem 0 .35rem;color:#16231c}
+    .faqpage .lead{color:var(--faq-muted);margin:.2rem 0 1rem}
+
+    /* Search */
+    .faqpage .search-wrap{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
+    .faqpage .search{
+      flex:1; padding:12px 14px; border-radius:12px;
+      border:1px solid #e2e7e3; background:#fafbf8; outline:none;
+      transition:border .15s ease, box-shadow .15s ease;
+    }
+    .faqpage .search:focus{border-color:var(--faq-accent);box-shadow:0 0 0 3px rgba(107,143,113,.18)}
+    .faqpage .count{color:#6b716e;font-size:.95rem}
+
+    /* FAQ grid */
+    .faqpage .faq-grid{
+      display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    }
+    .faqpage .faq-item{
+      position:relative; border:1px solid transparent; border-radius:var(--faq-radius);
+      background:
+        linear-gradient(#fff,#fff) padding-box,
+        var(--faq-border-grad) border-box;
+      box-shadow:var(--faq-shadow);
+      padding:14px 16px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .faqpage .faq-item:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.10)}
+    .faqpage .faq-q{margin:.1rem 0 .35rem; color:var(--faq-brand); font-size:1.05rem}
+    .faqpage .faq-a{margin:0; color:#334}
+    .faqpage .faq-a a{color:var(--faq-brand); font-weight:700; text-decoration:underline}
+
+    /* Helpers */
+    .faqpage .muted{color:#6b716e}
+    .faqpage .no-results{
+      display:none; text-align:center; padding:16px; border-radius:12px; background:#f3f6f4; color:#334;
+      border:1px dashed #dfe8e2;
+    }
+
+    /* CTA card */
+    .faqpage .cta{
+      background:linear-gradient(90deg,#2F3E2E,#6B8F71); color:#fff;
+      border-radius:18px; padding:18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .faqpage .btn{
+      display:inline-block; border:0; border-radius:12px; padding:11px 16px; font-weight:800; cursor:pointer; text-decoration:none;
+      background:#fff; color:#2F3E2E;
+    }
+    .faqpage main a:focus-visible, .faqpage main button:focus-visible{outline:3px solid #9fd1ad; outline-offset:3px; border-radius:10px}
+    @media (prefers-reduced-motion:reduce){ .faqpage .faq-item{transition:none} }
+  </style>
+</head>
+<body class="faqpage">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Frequently Asked Questions</h1>
+        <p class="lead">Quick answers about our classes, events, and how to get started.</p>
+
+        <!-- Search -->
+        <div class="search-wrap" role="search">
+          <input id="faq-search" class="search" type="search" placeholder="Search FAQs (e.g., booking, what to bring, beginner)" aria-label="Search FAQs">
+          <span id="faq-count" class="count" aria-live="polite"></span>
+        </div>
+
+        <!-- FAQ Grid -->
+        <div id="faq-grid" class="faq-grid">
+          <article id="q-experience" class="faq-item" role="article" aria-labelledby="q-experience-title">
+            <h2 id="q-experience-title" class="faq-q">Do I need experience?</h2>
+            <p class="faq-a">No — beginners are welcome. We start with posture and simple breath awareness so you feel comfortable right away.</p>
+          </article>
+
+          <article id="q-bring" class="faq-item" role="article" aria-labelledby="q-bring-title">
+            <h2 id="q-bring-title" class="faq-q">What should I bring?</h2>
+            <p class="faq-a">Wear comfortable clothing and bring a water bottle. Mats and cushions are provided, but you’re welcome to bring your own.</p>
+          </article>
+
+          <article id="q-length" class="faq-item" role="article" aria-labelledby="q-length-title">
+            <h2 id="q-length-title" class="faq-q">How long are classes?</h2>
+            <p class="faq-a">Most sessions run 45–60 minutes. Evening workshops are 60–90 minutes for deeper practice.</p>
+          </article>
+
+          <article id="q-booking" class="faq-item" role="article" aria-labelledby="q-booking-title">
+            <h2 id="q-booking-title" class="faq-q">Do I need to book?</h2>
+            <p class="faq-a">Booking is best to reserve your spot. You can <a href="events.html#booking-form">book on the Events page</a> in a few seconds.</p>
+          </article>
+
+          <article id="q-cancel" class="faq-item" role="article" aria-labelledby="q-cancel-title">
+            <h2 id="q-cancel-title" class="faq-q">What is your cancellation policy?</h2>
+            <p class="faq-a">Plans change — no worries. Please cancel or reschedule at least 24 hours before your session so we can offer the spot to someone else.</p>
+          </article>
+
+          <article id="q-online" class="faq-item" role="article" aria-labelledby="q-online-title">
+            <h2 id="q-online-title" class="faq-q">Do you offer online classes?</h2>
+            <p class="faq-a">We run occasional online sessions. Check the <a href="events.html">Events</a> page for upcoming dates.</p>
+          </article>
+
+          <article id="q-access" class="faq-item" role="article" aria-labelledby="q-access-title">
+            <h2 id="q-access-title" class="faq-q">Is the studio accessible?</h2>
+            <p class="faq-a">Yes — our space is step-free with accessible restrooms. If you need any specific accommodations, <a href="contact.html">contact us</a> and we’ll make it work.</p>
+          </article>
+
+          <article id="q-age" class="faq-item" role="article" aria-labelledby="q-age-title">
+            <h2 id="q-age-title" class="faq-q">Is there an age minimum?</h2>
+            <p class="faq-a">Teens are welcome with a parent/guardian. For younger participants, please <a href="contact.html">get in touch</a> so we can suggest the best option.</p>
+          </article>
+        </div>
+
+        <p id="no-results" class="no-results" role="status" aria-live="polite">No questions matched your search. Try a different term.</p>
+
+        <!-- Contact CTA -->
+        <div class="cta" aria-labelledby="cta-title">
+          <h2 id="cta-title" style="margin:.2rem 0;">Still have a question?</h2>
+          <a class="btn" href="contact.html">Ask us via Contact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- Optional: FAQ structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Do I need experience?","acceptedAnswer":{"@type":"Answer","text":"No — beginners are welcome. We start with posture and simple breath awareness so you feel comfortable right away."}},
+      {"@type":"Question","name":"What should I bring?","acceptedAnswer":{"@type":"Answer","text":"Wear comfortable clothing and bring a water bottle. Mats and cushions are provided, but you’re welcome to bring your own."}},
+      {"@type":"Question","name":"How long are classes?","acceptedAnswer":{"@type":"Answer","text":"Most sessions run 45–60 minutes. Evening workshops are 60–90 minutes for deeper practice."}},
+      {"@type":"Question","name":"Do I need to book?","acceptedAnswer":{"@type":"Answer","text":"Booking is best to reserve your spot. You can book on the Events page in a few seconds."}},
+      {"@type":"Question","name":"What is your cancellation policy?","acceptedAnswer":{"@type":"Answer","text":"Please cancel or reschedule at least 24 hours before your session so we can offer the spot to someone else."}},
+      {"@type":"Question","name":"Do you offer online classes?","acceptedAnswer":{"@type":"Answer","text":"We run occasional online sessions. Check the Events page for upcoming dates."}},
+      {"@type":"Question","name":"Is the studio accessible?","acceptedAnswer":{"@type":"Answer","text":"Yes — our space is step-free with accessible restrooms. Contact us for any specific accommodations."}},
+      {"@type":"Question","name":"Is there an age minimum?","acceptedAnswer":{"@type":"Answer","text":"Teens are welcome with a parent/guardian. For younger participants, contact us for the best option."}}
+    ]
+  }
+  </script>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Live search filter
+    const input = document.getElementById('faq-search');
+    const grid  = document.getElementById('faq-grid');
+    const items = Array.from(grid.querySelectorAll('.faq-item'));
+    const count = document.getElementById('faq-count');
+    const empty = document.getElementById('no-results');
+
+    function updateCount(n){ count.textContent = n ? `${n} question${n>1?'s':''}` : ''; }
+
+    function filterFAQ(){
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const ok = !q || text.includes(q);
+        card.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+      updateCount(shown);
+    }
+    input.addEventListener('input', filterFAQ);
+    filterFAQ(); // init
+  </script>
+</body>
+</html>

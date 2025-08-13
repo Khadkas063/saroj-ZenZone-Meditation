@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Media • ZenZone Meditation</title>
+  <meta name="description" content="Photos and videos from ZenZone classes, retreats, and mindful moments." />
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <!-- Page-scoped styles (won’t affect nav/footer colors) -->
+  <style>
+    .mediapage{
+      --media-brand:#2F3E2E;
+      --media-accent:#6B8F71;
+      --media-card:#fff;
+      --media-shadow:0 12px 30px rgba(0,0,0,.08);
+      --media-radius:16px;
+    }
+    .mediapage .container{max-width:1100px;margin-inline:auto;padding-inline:16px}
+    .mediapage .section{padding:28px 0}
+    .mediapage .section-title{font-size:1.9rem;margin:.2rem 0 .35rem}
+    .mediapage .lead{color:#5a6460;margin:.2rem 0 1rem}
+
+    /* Gallery grid */
+    .gallery-grid{
+      display:grid; gap:14px;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .thumb{
+      position:relative; display:block; border:0; padding:0; cursor:zoom-in;
+      border-radius:14px; overflow:hidden; background:#e8efe9;
+      box-shadow:var(--media-shadow); transition:transform .16s ease, box-shadow .16s ease;
+    }
+    .thumb:hover{ transform:translateY(-2px); box-shadow:0 16px 34px rgba(0,0,0,.12) }
+    .thumb:focus-visible{ outline:3px solid #9fd1ad; outline-offset:3px }
+    .thumb img{
+      width:100%; height:100%; display:block; object-fit:cover; aspect-ratio:4/3;
+    }
+
+    /* Lightbox (zoom) */
+    .zoom[aria-hidden="true"]{ display:none }
+    .zoom{
+      position:fixed; inset:0; z-index:1000; display:grid; place-items:center;
+      animation:fadeIn .18s ease;
+    }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    .zoom-backdrop{
+      position:absolute; inset:0; background:rgba(0,0,0,.65); cursor:zoom-out;
+    }
+    .zoom-inner{
+      position:relative; z-index:1; max-width:min(96vw,1100px); width:100%;
+      border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5);
+      background:#000; transform:scale(.98); animation:pop .18s ease forwards;
+    }
+    @keyframes pop{ to{ transform:scale(1) } }
+    .zoom-content{
+      display:grid; place-items:center; max-height:80vh; background:#000;
+    }
+    .zoom-content img{
+      width:100%; height:100%; max-height:80vh; object-fit:contain; background:#000;
+    }
+
+    .z-btn{
+      position:absolute; top:10px; background:#ffffff1a; color:#fff; border:0; cursor:pointer;
+      width:44px; height:44px; border-radius:999px; font-size:28px; line-height:1;
+      display:grid; place-items:center; backdrop-filter: blur(4px);
+    }
+    .z-close{ right:10px }
+    .z-prev{ left:10px; top:50%; transform:translateY(-50%) }
+    .z-next{ right:10px; top:50%; transform:translateY(-50%) }
+    .z-btn:focus-visible{ outline:3px solid #9fd1ad; outline-offset:3px }
+
+    .sr-only{
+      position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+  </style>
+</head>
+<body class="mediapage">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media" aria-current="page">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Media</h2>
+        <p class="lead">Click a photo to view it larger. Use Left/Right to navigate, Esc to close.</p>
+
+        <div class="gallery-grid" id="gallery" role="list">
+          <!-- Use your own images; no data-full needed -->
+          <button class="thumb" role="listitem" aria-label="Guided session">
+            <img src="images/gallery1.jpg?v=1" alt="Guided session in a calm studio" loading="lazy" decoding="async">
+          </button>
+
+          <button class="thumb" role="listitem" aria-label="Outdoor meditation">
+            <img src="images/gallery2.jpg?v=1" alt="Outdoor meditation under trees" loading="lazy" decoding="async">
+          </button>
+
+          <button class="thumb" role="listitem" aria-label="Breathing workshop">
+            <img src="images/gallery3.jpg?v=1" alt="Breathing workshop circle" loading="lazy" decoding="async">
+          </button>
+
+          <button class="thumb" role="listitem" aria-label="Evening zen">
+            <img src="images/gallery4.jpg?v=1" alt="Evening zen with candles" loading="lazy" decoding="async">
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Zoom overlay -->
+  <div id="zoom" class="zoom" role="dialog" aria-modal="true" aria-labelledby="zoom-title" aria-hidden="true">
+    <div class="zoom-backdrop" data-close title="Click to close"></div>
+    <div class="zoom-inner" role="document">
+      <h3 id="zoom-title" class="sr-only">Image viewer</h3>
+      <button class="z-btn z-close" aria-label="Close viewer" data-close>&times;</button>
+      <button class="z-btn z-prev" aria-label="Previous image" data-prev>‹</button>
+      <div class="zoom-content" id="zoom-content"></div>
+      <button class="z-btn z-next" aria-label="Next image" data-next>›</button>
+    </div>
+  </div>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- Logic: enlarge the SAME image you clicked -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function(){
+      const gallery = document.getElementById('gallery');
+      const thumbs  = Array.from(gallery.querySelectorAll('.thumb'));
+      const zoom    = document.getElementById('zoom');
+      const content = document.getElementById('zoom-content');
+      const btnPrev = zoom.querySelector('[data-prev]');
+      const btnNext = zoom.querySelector('[data-next]');
+      const btnClose= zoom.querySelector('[data-close]');
+      let idx = -1, lastFocus = null;
+
+      function imgSrcFromThumb(t){
+        const img = t.querySelector('img');
+        // currentSrc respects srcset if you ever add it
+        return img.currentSrc || img.src;
+      }
+      function imgAltFromThumb(t){
+        const img = t.querySelector('img');
+        return img.alt || t.getAttribute('aria-label') || 'Image';
+      }
+
+      function renderSame(i){
+        const t = thumbs[i];
+        content.innerHTML = '';
+        const big = document.createElement('img');
+        big.src = imgSrcFromThumb(t);
+        big.alt = imgAltFromThumb(t);
+        big.decoding = 'async';
+        content.appendChild(big);
+        // Optional: click big image for Next
+        big.addEventListener('click', next);
+      }
+
+      function openAt(i){
+        idx = (i + thumbs.length) % thumbs.length;
+        lastFocus = document.activeElement;
+        zoom.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+        renderSame(idx);
+        btnClose.focus();
+      }
+      function closeZoom(){
+        zoom.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        content.innerHTML = '';
+        if (lastFocus) lastFocus.focus();
+      }
+      function next(){ openAt(idx + 1) }
+      function prev(){ openAt(idx - 1) }
+
+      thumbs.forEach((t, i) => t.addEventListener('click', () => openAt(i)));
+
+      zoom.addEventListener('click', (e) => {
+        if (e.target.hasAttribute('data-close')) closeZoom();
+        if (e.target.hasAttribute('data-next')) next();
+        if (e.target.hasAttribute('data-prev')) prev();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (zoom.getAttribute('aria-hidden') === 'true') return;
+        if (e.key === 'Escape') closeZoom();
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft')  prev();
+        // focus trap inside overlay
+        if (e.key === 'Tab'){
+          const f = [btnPrev, btnNext, btnClose];
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey){ if (i <= 0){ e.preventDefault(); f[f.length-1].focus(); } }
+          else { if (i === f.length-1){ e.preventDefault(); f[0].focus(); } }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

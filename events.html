@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Events • ZenZone Meditation</title>
+  <meta name="description" content="Book upcoming ZenZone events, workshops, and retreats." />
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <!-- Scoped styles (form only) -->
+  <style>
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.06);padding:16px 18px}
+    .card h3{margin:.1rem 0 .4rem;font-size:1.1rem}
+    .card p{margin:0;color:#334}
+
+    .booking{background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.08);padding:18px 18px 20px;margin-top:10px}
+    .booking .form-title{margin:.2rem 0 1rem;font-size:1.25rem}
+    .booking .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width:780px){.booking .grid-2{grid-template-columns:1fr}}
+
+    .field{display:flex;flex-direction:column;gap:6px}
+    .label{font-weight:600}
+    .req{color:#b33}
+    .hint{margin:0;color:#667;font-size:.9rem}
+    .error{margin:2px 0 0;color:#b33;font-size:.9rem;display:none}
+
+    .input,.select{width:100%;padding:10px 12px;border:1px solid #e1e4e1;border-radius:10px;background:#fafbf8;outline:none;transition:border .15s ease,box-shadow .15s ease}
+    .input:focus,.select:focus{border-color:#6B8F71;box-shadow:0 0 0 3px rgba(107,143,113,.18)}
+    .actions{margin-top:6px}
+    .btn{appearance:none;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:#2F3E2E;color:#fff;cursor:pointer}
+    .btn:hover{filter:brightness(.97)}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+
+    /* Confirmation: HIDDEN BY DEFAULT */
+    #confirmation{
+      display:none;               /* <- stays hidden until JS shows it */
+      text-align:center; padding:28px 10px; min-height:180px;
+      align-items:center; justify-content:center; flex-direction:column;
+      opacity:0; transform:translateY(6px); transition:opacity .25s ease, transform .25s ease;
+    }
+    #confirmation.show{display:flex; opacity:1; transform:translateY(0)}
+    #confirmation h2{margin:0 0 .35rem; color:#2F3E2E; font-size:1.5rem}
+    #confirmation p{margin:.1rem 0 0; color:#334}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="lead">Join our special workshops, retreats, and community events.</p>
+
+        <div class="cards" style="margin-bottom:20px">
+          <article class="card"><h3>📅 Monthly Zen Retreat</h3><p><strong>Date:</strong> August 15</p></article>
+          <article class="card"><h3>🚶 Mindful Walking Workshop</h3><p><strong>Date:</strong> September 5</p></article>
+          <article class="card"><h3>🧭 Weekend Immersion</h3><p><strong>Date:</strong> October 20–22</p></article>
+        </div>
+
+        <!-- Booking form -->
+        <form id="booking-form" class="booking" novalidate aria-labelledby="booking-title">
+          <h3 id="booking-title" class="form-title">Book Your Spot</h3>
+
+          <!-- Honeypot -->
+          <div class="field" style="position:absolute;left:-9999px">
+            <label for="fax">Fax</label>
+            <input id="fax" name="fax" type="text" autocomplete="off" tabindex="-1">
+          </div>
+
+          <div class="grid-2 form-content">
+            <div class="field">
+              <label class="label" for="event">Choose Event <span class="req" aria-hidden="true">*</span></label>
+              <select id="event" name="event" class="select" required>
+                <option value="">-- Select an Event --</option>
+                <option value="Monthly Zen Retreat">Monthly Zen Retreat</option>
+                <option value="Mindful Walking Workshop">Mindful Walking Workshop</option>
+                <option value="Weekend Immersion">Weekend Immersion</option>
+              </select>
+              <p class="hint">Picking an event unlocks available dates.</p>
+              <p class="error" id="event-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="event-date">Select Date <span class="req" aria-hidden="true">*</span></label>
+              <select id="event-date" name="event-date" class="select" disabled required>
+                <option value="">-- Select a Date --</option>
+              </select>
+              <p class="hint">Only valid dates appear here.</p>
+              <p class="error" id="event-date-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="name">Your Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" class="input" autocomplete="name" required>
+              <p class="error" id="name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="email">Your Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" class="input" autocomplete="email" required>
+              <p class="error" id="email-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="actions form-content">
+            <button id="booking-submit" type="submit" class="btn">Book Now</button>
+          </div>
+
+          <!-- Confirmation (hidden until submit) -->
+          <div id="confirmation" role="status" aria-live="polite">
+            <h2>✅ Your booking has been received!</h2>
+            <p>We’ll email you a confirmation shortly.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- Helper: populate dates + show confirmation after clicking Book Now -->
+  <script>
+    // Auto year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Event -> available dates
+    const eventDates = {
+      "Monthly Zen Retreat": ["15 Aug 2025"],
+      "Mindful Walking Workshop": ["5 Sep 2025"],
+      "Weekend Immersion": ["20 Oct 2025","21 Oct 2025","22 Oct 2025"]
+    };
+
+    const form = document.getElementById('booking-form');
+    const eventSel = document.getElementById('event');
+    const dateSel  = document.getElementById('event-date');
+    const nameInp  = document.getElementById('name');
+    const emailInp = document.getElementById('email');
+    const confirm  = document.getElementById('confirmation');
+
+    // populate dates when event changes
+    eventSel.addEventListener('change', () => {
+      dateSel.innerHTML = '<option value="">-- Select a Date --</option>';
+      const chosen = eventSel.value;
+      if (!chosen) { dateSel.disabled = true; return; }
+      (eventDates[chosen] || []).forEach(d => {
+        const opt = document.createElement('option'); opt.value = d; opt.textContent = d; dateSel.appendChild(opt);
+      });
+      dateSel.disabled = false;
+    });
+
+    // show message ONLY after clicking Book Now with valid data
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // simple validation
+      let ok = true;
+      const setErr = (id,msg) => {
+        const el=document.getElementById(id);
+        el.textContent = msg;
+        el.style.display = msg ? 'block' : 'none';
+        if(msg) ok=false;
+      };
+      setErr('event-error', !eventSel.value ? 'Please choose an event.' : '');
+      setErr('event-date-error', !dateSel.value ? 'Please select a date.' : '');
+      setErr('name-error', nameInp.value.trim().length < 2 ? 'Please enter your name.' : '');
+      setErr('email-error', !/^\S+@\S+\.\S+$/.test(emailInp.value) ? 'Enter a valid email.' : '');
+      if (document.getElementById('fax').value) ok = false; // honeypot
+
+      if (!ok) return;
+
+      // hide form fields & button, then show confirmation
+      form.querySelectorAll('.form-content, .form-title').forEach(el => el.style.display = 'none');
+      confirm.classList.add('show'); // makes it visible (CSS toggles display + fade-in)
+      confirm.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  </script>
+</body>
+</html>

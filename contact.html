@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact • ZenZone Meditation</title>
+  <meta name="description" content="Contact ZenZone Meditation. Send us a message and we'll get back to you soon." />
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <style>
+    /* --- Contact card polish (scoped) --- */
+    .contact-card{
+      background:#fff;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.08);
+      padding:18px; margin-top:10px
+    }
+    .form-title{margin:.25rem 0 1rem;font-size:1.25rem}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field-full{grid-column:1/-1}
+    @media (max-width:780px){.grid-2{grid-template-columns:1fr}}
+
+    .field{display:flex;flex-direction:column;gap:6px}
+    .label{font-weight:600}
+    .req{color:#b33}
+    .hint{margin:0;color:#667;font-size:.9rem}
+    .error{margin:2px 0 0;color:#b33;font-size:.9rem;display:none}
+
+    .input,.textarea{
+      width:100%;padding:11px 12px;border:1px solid #e1e4e1;border-radius:10px;background:#fafbf8;
+      outline:none;transition:border .15s ease, box-shadow .15s ease
+    }
+    .textarea{min-height:140px;resize:vertical}
+    .input:focus,.textarea:focus{border-color:#6B8F71;box-shadow:0 0 0 3px rgba(107,143,113,.18)}
+
+    .actions{margin-top:6px;display:flex;gap:10px;align-items:center}
+    .btn{
+      appearance:none;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:#2F3E2E;color:#fff;cursor:pointer
+    }
+    .btn:hover{filter:brightness(.97)}
+    .btn[disabled]{opacity:.6;cursor:not-allowed}
+
+    /* Error summary */
+    .error-summary{
+      display:none;margin:0 0 10px;padding:10px 12px;border:1px solid #f1c2c2;background:#fff5f5;color:#7a1f1f;border-radius:10px
+    }
+    .error-summary ul{margin:.3rem 0 0 1rem}
+
+    /* Success */
+    #contact-confirmation{
+      display:none;text-align:center;padding:28px 10px;min-height:180px;
+      align-items:center;justify-content:center;flex-direction:column;
+      opacity:0;transform:translateY(6px);transition:opacity .25s ease, transform .25s ease
+    }
+    #contact-confirmation.show{display:flex;opacity:1;transform:translateY(0)}
+    #contact-confirmation strong{font-size:1.4rem;color:#2F3E2E}
+    .again-link{margin-top:.6rem;text-decoration:underline;cursor:pointer}
+
+    /* Social links (untouched, slight spacing) */
+    .social-links{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+    .social-link{display:inline-flex;gap:8px;align-items:center}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="lead">We’d love to hear from you. Send us a message and we’ll get back to you soon.</p>
+
+        <form id="contact-form" class="contact-card" novalidate aria-labelledby="contact-title">
+          <h3 id="contact-title" class="form-title">Send a Message</h3>
+
+          <!-- Error summary -->
+          <div id="error-summary" class="error-summary" role="alert" aria-live="assertive" tabindex="-1">
+            <strong>Please fix the following:</strong>
+            <ul id="error-list"></ul>
+          </div>
+
+          <!-- Honeypot -->
+          <div class="field" style="position:absolute;left:-9999px">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="off" tabindex="-1">
+          </div>
+
+          <div class="grid-2 form-content" aria-describedby="contact-hints">
+            <div class="field">
+              <label class="label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" class="input" autocomplete="name" required>
+              <p class="hint" id="name-hint">Your full name.</p>
+              <p class="error" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" class="input" inputmode="email" autocomplete="email" required>
+              <p class="hint" id="email-hint">We never share your email.</p>
+              <p class="error" id="email-error"></p>
+            </div>
+
+            <div class="field field-full">
+              <label class="label" for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" class="textarea" maxlength="1000" required aria-describedby="msg-counter"></textarea>
+              <div class="flex-between" style="display:flex;justify-content:space-between;align-items:center">
+                <p class="hint">Be as specific as you like.</p>
+                <p id="msg-counter" class="char-counter" aria-live="polite">1000 remaining</p>
+              </div>
+              <p class="error" id="message-error"></p>
+            </div>
+          </div>
+
+          <div class="actions form-content">
+            <button id="contact-submit" type="submit" class="btn">Send Message</button>
+            <span id="sending-note" class="hint" style="display:none">Sending…</span>
+          </div>
+
+          <!-- Confirmation -->
+          <div id="contact-confirmation" role="status" aria-live="polite">
+            <strong>✅ Message has been sent, thank you!</strong>
+            <p>We’ll get back to you shortly.</p>
+            <button type="button" class="again-link" id="send-another">Send another message</button>
+          </div>
+        </form>
+
+        <div class="social-links" aria-label="Social media">
+          <a class="social-link" href="https://www.instagram.com" target="_blank" rel="noopener">
+            <img src="images/instagram.png" alt="Instagram" width="22" height="22"> Instagram
+          </a>
+          <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener">
+            <img src="images/facebook.png" alt="Facebook" width="22" height="22"> Facebook
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Auto year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Elements
+    const form = document.getElementById('contact-form');
+    const summary = document.getElementById('error-summary');
+    const errorList = document.getElementById('error-list');
+    const confirmBox = document.getElementById('contact-confirmation');
+    const fields = {
+      name: document.getElementById('name'),
+      email: document.getElementById('email'),
+      message: document.getElementById('message'),
+    };
+    const errors = {
+      name: document.getElementById('name-error'),
+      email: document.getElementById('email-error'),
+      message: document.getElementById('message-error'),
+    };
+    const submitBtn = document.getElementById('contact-submit');
+    const sending = document.getElementById('sending-note');
+    const honeypot = document.getElementById('company');
+    const msgCounter = document.getElementById('msg-counter');
+    const sendAnother = document.getElementById('send-another');
+
+    // Counter (remaining)
+    const MAX = 1000;
+    const updateCount = () => {
+      const used = fields.message.value.length;
+      msgCounter.textContent = (MAX - used) + " remaining";
+    };
+    fields.message.addEventListener('input', updateCount);
+    updateCount();
+
+    // Inline validation helpers
+    const emailOk = (v) => /^\S+@\S+\.\S+$/.test(v);
+    function setError(field, msg){
+      errors[field].textContent = msg || '';
+      errors[field].style.display = msg ? 'block' : 'none';
+    }
+    function validateAll(){
+      let ok = true;
+      setError('name', fields.name.value.trim().length < 2 ? 'Please enter your name.' : '');
+      setError('email', !emailOk(fields.email.value) ? 'Please enter a valid email.' : '');
+      setError('message', fields.message.value.trim().length < 5 ? 'Please enter your message.' : '');
+      // Build error summary
+      const items = [];
+      if (errors.name.textContent) items.push('<li><a href="#name">Name: ' + errors.name.textContent + '</a></li>');
+      if (errors.email.textContent) items.push('<li><a href="#email">Email: ' + errors.email.textContent + '</a></li>');
+      if (errors.message.textContent) items.push('<li><a href="#message">Message: ' + errors.message.textContent + '</a></li>');
+      if (items.length){
+        summary.style.display = 'block';
+        errorList.innerHTML = items.join('');
+        ok = false;
+        // Move focus to summary for SR + keyboard
+        summary.focus();
+      } else {
+        summary.style.display = 'none';
+        errorList.innerHTML = '';
+      }
+      return ok;
+    }
+
+    // Validate on blur for nicer UX
+    fields.name.addEventListener('blur', validateAll);
+    fields.email.addEventListener('blur', validateAll);
+    fields.message.addEventListener('blur', validateAll);
+
+    // Submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (honeypot.value) return; // spam
+
+      if (!validateAll()) return;
+
+      // Loading state
+      submitBtn.disabled = true;
+      sending.style.display = 'inline';
+      form.setAttribute('aria-busy','true');
+
+      // Simulate send (replace with real fetch if you add a backend)
+      setTimeout(() => {
+        // Hide fields + button, show confirmation
+        form.querySelectorAll('.form-content, .form-title, .error-summary').forEach(el => el.style.display = 'none');
+        confirmBox.classList.add('show');
+        form.removeAttribute('aria-busy');
+        confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+      }, 400);
+    });
+
+    // Send another message (reset state)
+    sendAnother.addEventListener('click', () => {
+      // Reset values
+      fields.name.value = '';
+      fields.email.value = '';
+      fields.message.value = '';
+      updateCount();
+      setError('name',''); setError('email',''); setError('message','');
+      summary.style.display='none'; errorList.innerHTML='';
+
+      // Show form again
+      document.querySelectorAll('.form-content, .form-title').forEach(el => el.style.display = '');
+      confirmBox.classList.remove('show');
+      submitBtn.disabled = false;
+      sending.style.display = 'none';
+      fields.name.focus();
+    });
+  </script>
+</body>
+</html>

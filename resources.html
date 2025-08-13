@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resources • ZenZone Meditation</title>
+  <meta name="description" content="Curated mindfulness resources: short videos and articles to support your daily meditation practice." />
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <style>
+    /* --- Resources Section Styles --- */
+    .resources-grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      margin-top:1.5rem;
+    }
+    .resource-item{
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:0 4px 16px rgba(0,0,0,0.08);
+      display:flex;
+      flex-direction:column;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .resource-item:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    }
+    .resource-item img{
+      width:100%;
+      aspect-ratio:16/9;
+      object-fit:cover;
+    }
+    .resource-item .inner{
+      padding:14px 16px 18px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .resource-item h3{
+      margin:0 0 .35rem;
+      font-size:1.1rem;
+      color:#2F3E2E;
+    }
+    .resource-item p{
+      margin:0 0 1rem;
+      color:#444;
+      font-size:.95rem;
+    }
+    .resource-item a{
+      display:inline-block;
+      text-decoration:none;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:600;
+      transition:background .18s ease, color .18s ease;
+    }
+    .resource-item a[href*="youtube"]{
+      background:#6B8F71;
+      color:#fff;
+    }
+    .resource-item a[href*="youtube"]:hover{
+      background:#5e7f64;
+    }
+    .resource-item a:not([href*="youtube"]){
+      border:2px solid #6B8F71;
+      color:#6B8F71;
+      background:transparent;
+    }
+    .resource-item a:not([href*="youtube"]):hover{
+      background:#6B8F71;
+      color:#fff;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Resources</h2>
+        <p class="lead">Explore videos and articles to support your mindfulness journey.</p>
+
+        <div class="resources-grid">
+          <!-- Video -->
+          <article class="resource-item">
+            <img src="images/youtube-thumb.jpg" alt="Thumbnail of a mindfulness breathing video" loading="lazy">
+            <div class="inner">
+              <div>
+                <h3>Mindfulness Video</h3>
+                <p>Breathing and grounding techniques in a short video.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=_3fvhTO3pLM" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+            </div>
+          </article>
+
+          <!-- Article -->
+          <article class="resource-item">
+            <img src="images/article-thumb.jpg" alt="Article illustration for teen awareness" loading="lazy">
+            <div class="inner">
+              <div>
+                <h3>Teen Guide to Awareness</h3>
+                <p>Build clarity and emotional intelligence.</p>
+              </div>
+              <a href="https://www.jesselebeau.com/a-teens-guide-to-growing-awareness-and-insight-navigating-life-with-clarity/" target="_blank" rel="noopener">📖 Read Article</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

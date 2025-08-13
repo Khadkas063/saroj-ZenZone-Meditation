@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ZenZone Meditation</title>
+  <meta name="description" content="Guided meditation, mindful breathing, and peaceful retreats in a supportive community." />
+
+  <!-- Your existing assets -->
+  <link rel="preload" as="image" href="images/zen.jpg">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script defer src="js/script.js?v=5"></script>
+
+  <!-- PAGE-SCOPED styles (won’t affect header/nav/footer) -->
+  <style>
+    /* Only apply these variables/styles inside .home */
+    .home{
+      --home-brand:#2F3E2E;   /* dark green for buttons */
+      --home-accent:#6B8F71;  /* soft green */
+      --home-bg:#F6F7F3;
+      --home-text:#1A1A1A;
+      --home-muted:#5a6460;
+      --home-card:#fff;
+      --home-shadow:0 12px 30px rgba(0,0,0,.08);
+      --home-radius:16px;
+    }
+    .home .container{max-width:1100px;margin-inline:auto;padding-inline:16px}
+
+    /* HERO */
+    .home .hero--full{
+      position:relative; isolation:isolate;
+      background:var(--home-bg);
+      min-height:clamp(420px, 60vh, 680px);
+      display:grid; place-items:center; overflow:hidden;
+    }
+    .home .hero-img{
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; object-position:center; filter:saturate(.95);
+    }
+    /* contrast overlay for readability */
+    .home .hero--full::after{
+      content:""; position:absolute; inset:0; z-index:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.35));
+    }
+    .home .hero-content{
+      position:relative; z-index:1; color:#fff; text-align:left;
+      width:min(100%, 1100px); padding:0 16px;
+      display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:center;
+    }
+    .home .hero-copy{max-width:56ch}
+    .home .hero-title{font-size:clamp(1.8rem, 2.8vw + 1rem, 2.6rem); line-height:1.15; margin:.2rem 0 .5rem}
+    .home .hero-lead{margin:0 0 1rem; color:#f1f5f2; font-size:clamp(1rem, .5vw + .9rem, 1.05rem)}
+    .home .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
+    .home .cta-btn, .home .cta-btn--ghost{
+      display:inline-block; text-decoration:none; font-weight:800; border-radius:12px;
+      padding:12px 16px; transition:transform .1s ease, filter .1s ease, background .15s ease;
+      box-shadow:0 6px 20px rgba(0,0,0,.18); will-change:transform;
+    }
+    .home .cta-btn{background:var(--home-accent); color:#fff}
+    .home .cta-btn:hover{filter:brightness(.96); transform:translateY(-1px)}
+    .home .cta-btn--ghost{background:transparent; color:#fff; border:2px solid #ffffffCC}
+    .home .cta-btn--ghost:hover{background:#ffffff22}
+
+    @media (max-width:900px){
+      .home .hero-content{grid-template-columns:1fr}
+    }
+
+    /* SECTIONS */
+    .home .section{padding:28px 0}
+    .home .section-title{font-size:1.9rem;margin:.2rem 0 .35rem;color:#16231c}
+    .home .lead{color:var(--home-muted);margin:.2rem 0 1rem}
+
+    /* CARDS */
+    .home .cards{
+      display:grid; gap:18px;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    }
+    .home .card{
+      background:var(--home-card); border-radius:var(--home-radius); box-shadow:var(--home-shadow);
+      padding:16px 16px 14px; transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .home .card:hover{transform:translateY(-3px); box-shadow:0 14px 32px rgba(0,0,0,.12)}
+    .home .card h3{margin:.1rem 0 .25rem; font-size:1.05rem}
+    .home .card p{margin:0; color:#334}
+
+    /* Focus styles only inside MAIN (won’t affect nav) */
+    .home main a:focus-visible, .home main button:focus-visible{
+      outline:3px solid #9fd1ad; outline-offset:3px; border-radius:10px;
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .home .cta-btn, .home .card{transition:none}
+    }
+  </style>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER (unchanged – nav background stays as your CSS defines it) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ZenZone Meditation home">
+        <img src="images/logo.jpg" alt="ZenZone Meditation logo" class="logo" width="112" height="56">
+        <div class="brand-text">
+          <span class="brand-title">ZenZone Meditation</span>
+          <span class="brand-tagline">Mindfulness &amp; Inner Peace</span>
+        </div>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-nav="home" aria-current="page">Home</a></li>
+        <li><a href="classes.html" data-nav="classes">Classes</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="media.html" data-nav="media">Media</a></li>
+        <li><a href="events.html" data-nav="events">Events</a></li>
+        <li><a href="contact.html" data-nav="contact">Contact</a></li>
+        <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero--full" aria-label="Welcome">
+      <img
+        src="images/zen.jpg?v=1"
+        alt="Soft, calming zen landscape"
+        class="hero-img"
+        width="1920" height="1080"
+        decoding="async" fetchpriority="high"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 800%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop stop-color=%22%236B8F71%22 offset=%220%25%22/><stop stop-color=%22%232F3E2E%22 offset=%22100%25%22/></linearGradient></defs><rect width=%22100%25%22 height=%22100%25%22 fill=%22url(%23g)%22/></svg>';">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1 class="hero-title">Welcome to ZenZone</h1>
+          <p class="hero-lead">
+            Guided sessions, mindful breathing, and peaceful retreats to help you slow down, reset, and grow — with a supportive community.
+          </p>
+          <div class="hero-actions">
+            <a class="cta-btn" href="classes.html">Explore Classes</a>
+            <a class="cta-btn--ghost" href="events.html#booking-form">Book an Event</a>
+          </div>
+        </div>
+        <div aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- WHAT WE OFFER -->
+    <section class="section" aria-labelledby="offerings">
+      <div class="container">
+        <h2 id="offerings" class="section-title">What We Offer</h2>
+        <p class="lead">Professional guidance, soothing environments, and a friendly community.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>🧘 Guided Sessions</h3>
+            <p>Expert-led meditation for all levels — learn posture, breath, and focus.</p>
+          </article>
+          <article class="card">
+            <h3>🌿 Peaceful Retreats</h3>
+            <p>Step away from the noise and reset in restful settings.</p>
+          </article>
+          <article class="card">
+            <h3>💬 Community</h3>
+            <p>Grow with supportive practitioners and simple resources.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> ZenZone Meditation • Designed with calm in mind 🌙 • <a class="footer-link" href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
